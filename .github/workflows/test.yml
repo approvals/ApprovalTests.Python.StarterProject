@@ -2,7 +2,6 @@ name: Test
 
 on: [push, pull_request, workflow_dispatch]
 
-
 jobs:
   build:
 
@@ -10,23 +9,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.9]
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        python-version:
+          - "3.15"
+        os:
+          - macos-latest
+          - ubuntu-latest
+          - windows-latest
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Test
-        run: |
-          ./run_tests.sh
-        shell: bash
-
+      - uses: actions/checkout@v7
+      - run: echo "${{ matrix.python-version }}" > .python-version
+      - uses: jdx/mise-action@v5.2.9
+      - run: ./build_and_test
       - name: Publish Test Report
-        uses: mikepenz/action-junit-report@v5
+        uses: mikepenz/action-junit-report@v6
         if: always()
         with:
-          report_paths: '**/test-reports/*.xml'
+          report_paths: 'test-reports/*.xml'
           detailed_summary: true

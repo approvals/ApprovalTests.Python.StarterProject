@@ -41,3 +41,4 @@ staticfiles
 *.egg-info
 .approval_tests_temp/
 test-reports/
+.venv/

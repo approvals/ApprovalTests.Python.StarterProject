@@ -1,0 +1,23 @@
+[tools]
+uv = "latest"
+
+[env.'_'.python.venv]
+path = ".venv"
+create = true
+uv_create_args = ["--seed", "--quiet"]
+
+[tasks]
+"pip-install" = "uv pip --no-cache install -r requirements.txt --quiet"
+
+[tasks.build_and_test]
+depends = ["pip-install", "test"]
+run = "python --version"
+
+[tasks.test]
+run = "python -m pytest --quiet --junitxml=test-reports/report.xml"
+depends = ["pip-install"]
+
+[settings]
+jobs = 1
+# the python version lives in .python-version so the CI matrix can override it
+idiomatic_version_file_enable_tools = ["python"]
